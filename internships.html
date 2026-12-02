@@ -4,260 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internship Tracker</title>
+<link rel="icon" href="internships-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="internships-icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="internships-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Tracker">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<script>
+  // Set the theme before first paint to avoid a flash.
+  (function () { var t = null; try { t = localStorage.getItem('autoapply.theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); })();
+</script>
 <style>
   :root {
-    --bg: #f6f4ef;
-    --surface: #ffffff;
-    --surface-2: #faf9f6;
-    --ink: #1c1d1f;
-    --ink-2: #55585e;
-    --ink-3: #8a8d93;
-    --line: #e4e1d9;
-    --accent: #0f5e57;
-    --accent-soft: #e2efed;
-    --warn: #a35a00;
-    --warn-soft: #fbefdc;
-    --danger: #a3312b;
-    --danger-soft: #f8e3e1;
-    --good: #2d6a2f;
-    --good-soft: #e3f0e1;
-    --info: #2f4f8f;
-    --info-soft: #e4eaf6;
+    --bg: #f6f4ef; --surface: #ffffff; --surface-2: #faf9f6;
+    --ink: #1c1d1f; --ink-2: #55585e; --ink-3: #65686e;
+    --line: #e4e1d9; --line-2: #d6d2c8;
+    --accent: #0f5e57; --accent-soft: #e2efed; --on-accent: #ffffff;
+    --warn: #a35a00; --warn-soft: #fbefdc;
+    --danger: #a3312b; --danger-soft: #f8e3e1;
+    --good: #2d6a2f; --good-soft: #e3f0e1;
+    --info: #2f4f8f; --info-soft: #e4eaf6;
     --muted-soft: #eeece7;
-    --radius: 10px;
-    --shadow: 0 1px 2px rgba(20,20,20,.04), 0 4px 16px rgba(20,20,20,.05);
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141516; --surface: #1c1d1f; --surface-2: #202224; --ink: #ecebe7; --ink-2: #b3b4b7; --ink-3: #85878b;
-      --line: #2e3033; --accent: #5cc0b4; --accent-soft: #1d3633; --warn: #e3a356; --warn-soft: #3a2b17;
-      --danger: #ec8c84; --danger-soft: #3b201e; --good: #8fcf8f; --good-soft: #1f3320; --info: #9db6ec; --info-soft: #1f2a40;
-      --muted-soft: #26282b; --shadow: none;
-    }
+    --dream: #6b2a92; --dream-soft: #f3e8fb;
+    --shadow: 0 1px 2px rgba(20,20,20,.04), 0 6px 20px -8px rgba(20,20,20,.10);
+    --radius: 12px;
+    --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+    --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color-scheme: light;
   }
   :root[data-theme="dark"] {
-    --bg: #141516; --surface: #1c1d1f; --surface-2: #202224; --ink: #ecebe7; --ink-2: #b3b4b7; --ink-3: #85878b;
-    --line: #2e3033; --accent: #5cc0b4; --accent-soft: #1d3633; --warn: #e3a356; --warn-soft: #3a2b17;
-    --danger: #ec8c84; --danger-soft: #3b201e; --good: #8fcf8f; --good-soft: #1f3320; --info: #9db6ec; --info-soft: #1f2a40;
-    --muted-soft: #26282b; --shadow: none;
+    --bg: #141516; --surface: #1c1d1f; --surface-2: #212325;
+    --ink: #ecebe7; --ink-2: #b3b4b7; --ink-3: #8e9094;
+    --line: #2e3033; --line-2: #3a3d41;
+    --accent: #5cc0b4; --accent-soft: #1d3633; --on-accent: #0b1d1b;
+    --warn: #e3a356; --warn-soft: #3a2b17;
+    --danger: #ec8c84; --danger-soft: #3b201e;
+    --good: #8fcf8f; --good-soft: #1f3320;
+    --info: #9db6ec; --info-soft: #1f2a40;
+    --muted-soft: #26282b;
+    --dream: #d6a8f2; --dream-soft: #33213f;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -10px rgba(0,0,0,.5);
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); }
-  button, input, select, textarea { font: inherit; color: inherit; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--accent-soft); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  * { scrollbar-color: var(--line-2) transparent; scrollbar-width: thin; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  button, input, select, textarea { font: inherit; color: inherit; caret-color: var(--accent); }
+  input::placeholder, textarea::placeholder { color: var(--ink-3); }
+  .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
-  h1 { font-family: var(--serif); font-weight: 600; font-size: 34px; letter-spacing: -.01em; margin: 0; }
-  .sub { color: var(--ink-2); margin-top: 4px; }
-  .sub b { color: var(--ink); font-weight: 600; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn { border: 1px solid var(--line); background: var(--surface); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 13.5px; }
-  .btn:hover { border-color: var(--ink-3); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  :root[data-theme="dark"] .btn.primary { color: #0b1d1b; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0b1d1b; } }
-  .btn[hidden] { display: none; }
-  .sync { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-  .sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); display: inline-block; }
-  .sync[data-state="live"] i { background: var(--good); }
-  .sync[data-state="offline"] i { background: var(--warn); }
-  .sync[data-state="error"] i { background: var(--danger); }
-
-  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
-  .tab { background: none; border: 0; padding: 10px 14px; cursor: pointer; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; font-weight: 500; }
-  .tab:hover { color: var(--ink); }
-  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-  .tab .count { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-left: 6px; }
-
-  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
-  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
-  .kpi .label { font-size: 12.5px; color: var(--ink-2); }
-  .kpi .value { font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1.15; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .kpi .hint { font-size: 12px; color: var(--ink-3); }
-
-  .pipeline { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 24px; box-shadow: var(--shadow); }
-  .pipeline .bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--muted-soft); gap: 2px; }
-  .pipeline .bar span { display: block; height: 100%; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12.5px; color: var(--ink-2); }
-  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
-  .legend b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .toolbar input, .toolbar select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13.5px; }
-  .toolbar input { flex: 1 1 220px; min-width: 0; }
-  .toolbar input:focus, .toolbar select:focus, textarea:focus, .drawer select:focus, .drawer input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-  .table { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); white-space: nowrap; }
-  td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
-  tbody tr { cursor: pointer; }
-  tbody tr:hover td { background: var(--surface-2); }
-  tbody tr:last-child td { border-bottom: 0; }
-  .co { font-weight: 600; }
-  .role { color: var(--ink-2); font-size: 13.5px; }
-  .muted { color: var(--ink-3); }
-  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .edited { font-size: 11px; color: var(--warn); margin-left: 6px; }
-
-  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; line-height: 1.6; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
   .s-shortlisted, .s-preparing { background: var(--muted-soft); color: var(--ink-2); }
   .s-ready { background: var(--warn-soft); color: var(--warn); }
   .s-applied { background: var(--info-soft); color: var(--info); }
   .s-assessment, .s-interview { background: var(--accent-soft); color: var(--accent); }
   .s-offer { background: var(--good-soft); color: var(--good); }
-  .s-rejected, .s-withdrawn, .s-closed { background: var(--muted-soft); color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
-  .prio { font-size: 12px; font-weight: 600; }
-  .p-high { color: var(--danger); } .p-medium { color: var(--warn); } .p-low { color: var(--ink-3); }
+  .s-rejected, .s-withdrawn, .s-closed { background: var(--muted-soft); color: var(--ink-3); }
+  .tier { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; padding: 1px 8px; border-radius: 6px; white-space: nowrap; line-height: 1.7; }
+  .t-Dream { background: var(--dream-soft); color: var(--dream); }
+  .t-Target { background: var(--info-soft); color: var(--info); }
+  .t-Moderate { background: var(--accent-soft); color: var(--accent); }
+  .t-Safety { background: var(--muted-soft); color: var(--ink-2); }
+  .tag { display: inline-block; font-size: 11.5px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; padding: 0 7px; line-height: 1.7; white-space: nowrap; }
+  .muted { color: var(--ink-3); }
   .due-soon { color: var(--danger); font-weight: 600; }
-  .due-mid { color: var(--warn); }
-  .tag { display: inline-block; font-size: 11.5px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; margin-top: 4px; }
+  .due-mid { color: var(--warn); font-weight: 600; }
+  .iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--ink-2); transition: border-color .15s, color .15s; }
+  .iconbtn:hover { border-color: var(--ink-3); color: var(--ink); }
 
-  .tier { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
-  .t-Dream { background: #f3e8fb; color: #6b2a92; } .t-Target { background: var(--info-soft); color: var(--info); }
-  .t-Moderate { background: var(--accent-soft); color: var(--accent); } .t-Safety { background: var(--muted-soft); color: var(--ink-2); }
-  :root[data-theme="dark"] .t-Dream { background: #33213f; color: #d6a8f2; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t-Dream { background: #33213f; color: #d6a8f2; } }
-  .coverage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 24px; box-shadow: var(--shadow); }
-  .coverage h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .coverage h3 span { font-weight: 400; color: var(--ink-3); }
-  .cov-scroll { overflow-x: auto; }
-  .cov { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
-  .cov th, .cov td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: center; background: none; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
-  .cov th:first-child, .cov td:first-child { text-align: left; }
-  .cov td.cell { cursor: pointer; font-variant-numeric: tabular-nums; border-radius: 4px; }
-  .cov td.cell:hover { outline: 1px solid var(--ink-3); }
-  .cov td.zero { color: var(--ink-3); }
-  .cov tr.mix td { border-bottom: 0; font-size: 12px; color: var(--ink-2); }
-  .cov tr.mix td b { color: var(--ink); }
-  .empty { text-align: center; padding: 56px 24px; color: var(--ink-2); }
-  .empty h3 { font-family: var(--serif); font-size: 20px; color: var(--ink); margin: 0 0 6px; font-weight: 600; }
-  .empty code { font-family: var(--mono); font-size: 13px; background: var(--muted-soft); padding: 1px 6px; border-radius: 4px; }
+  .sync { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+  .sync i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+  .sync[data-state="live"] i { background: var(--good); box-shadow: 0 0 0 3px var(--good-soft); }
+  .sync[data-state="offline"] i { background: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+  .sync[data-state="error"] i { background: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
 
-  /* Drawer */
-  dialog.drawer { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(560px, 100vw); max-width: 100vw; border: 0; border-left: 1px solid var(--line); padding: 0; background: var(--surface); color: var(--ink); }
-  dialog.drawer::backdrop { background: rgba(10,10,10,.35); }
-  .d-head { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); padding: 20px 24px 16px; z-index: 1; }
-  .d-head h2 { font-family: var(--serif); margin: 0; font-size: 24px; font-weight: 600; }
-  .d-head .role { font-size: 15px; margin-top: 2px; }
-  .d-close { position: absolute; right: 16px; top: 16px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--ink-2); width: 32px; height: 32px; border-radius: 6px; }
-  .d-close:hover { background: var(--muted-soft); }
-  .d-body { padding: 8px 24px 32px; }
-  .d-sec { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .d-sec:last-child { border-bottom: 0; }
-  .d-sec h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); font-weight: 600; }
-  .d-grid { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: 14px; }
-  .d-grid dt { color: var(--ink-2); }
-  .d-grid dd { margin: 0; overflow-wrap: anywhere; }
-  .d-sec p { margin: 0 0 6px; }
-  .d-sec ul { margin: 0; padding-left: 18px; }
-  .timeline { list-style: none; padding: 0 !important; margin: 0; }
-  .timeline li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 4px 0; font-size: 14px; }
-  .timeline .num { color: var(--ink-3); }
-  .edit-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
-  .drawer select, .drawer input, .drawer textarea { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 14px; }
-  .drawer textarea { width: 100%; min-height: 90px; resize: vertical; }
-  .note-local { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 32px 72px; }
+  .mast { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+  .mast h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  .mast .dek { margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+  .mast .dek b { color: var(--ink); font-weight: 600; }
+  .mast-actions { display: flex; align-items: center; gap: 14px; }
 
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .toast.show { opacity: 1; }
-
+  .tabs { display: flex; gap: 2px; margin: 18px 0 28px; overflow-x: auto; }
+  .tab { background: none; border: 0; padding: 8px 14px; border-radius: 999px; cursor: pointer; color: var(--ink-2); font-weight: 500; white-space: nowrap; transition: background .15s, color .15s; }
+  .tab:hover { color: var(--ink); background: var(--muted-soft); }
+  .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  .tab .n { margin-left: 6px; opacity: .6; font-size: 12.5px; }
   .ts { display: none; }
-  @media (max-width: 860px) {
-    .kpis { grid-template-columns: repeat(2, 1fr); }
-    .kpi:last-child { grid-column: span 2; }
-    /* application list → compact cards (scoped so the coverage grid stays a table) */
-    .table thead { display: none; }
-    .table table, .table tbody, .table td { display: block; width: auto; }
-    .table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-    .table tbody tr:last-child { border-bottom: 0; }
-    .table td { border: 0; padding: 0; font-size: 13.5px; }
-    .table td.c-main { flex-basis: 100%; margin-bottom: 2px; }
-    .table td[data-l="Deadline"] > div { display: inline; margin-left: 4px; }
-    .table td[data-l="Deadline"]::before { content: "Due "; color: var(--ink-3); }
-    .table td[data-l="Applied"]::before { content: "Applied "; color: var(--ink-3); }
-    .table td[data-l="Next"] { flex-basis: 100%; max-width: none !important; color: var(--ink-2); }
-    .table td[data-l="Deadline"]:has(.rolling)::before { content: none; }
-    .table td[data-l="Priority"] .prio::after { content: " priority"; font-weight: 500; }
-    .table td[data-l="Next"]:empty, .table td[data-l="Deadline"]:has(> .muted:only-child:not(.rolling)), .table td[data-l="Applied"]:has(> .muted:only-child) { display: none; }
-    /* touch-friendly controls; 16px stops iOS zooming on focus */
-    .toolbar input, .toolbar select, .drawer select, .drawer input, .drawer textarea { font-size: 16px; min-height: 44px; }
-    .toolbar input { flex-basis: 100%; }
-    .toolbar select { flex: 1 1 calc(50% - 4px); min-width: 0; }
-    .btn, .sync { min-height: 40px; }
-    .d-close { width: 44px; height: 44px; }
-    .tab { padding: 12px 12px; }
+
+  .ledger { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .cell { padding: 18px 20px 16px; border-left: 1px solid var(--line); }
+  .cell:first-child { border-left: 0; }
+  .cell .v { font-family: var(--serif); font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+  .cell .k { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+  .cell .h { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .flow { grid-column: 1 / -1; display: flex; height: 6px; background: var(--muted-soft); }
+  .flow span { display: block; height: 100%; transition: width .6s cubic-bezier(.16,1,.3,1); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; margin-top: 28px; align-items: start; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .search { position: relative; flex: 1 1 240px; }
+  .search .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+  .search input { width: 100%; padding: 10px 12px 10px 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+  .bar select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+  .list { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .row { display: grid; grid-template-columns: minmax(0, 2.1fr) 136px 132px minmax(0, 1fr) 20px; gap: 16px; align-items: center; padding: 16px 20px; border-top: 1px solid var(--line); cursor: pointer; transition: background .15s; }
+  .row:first-child { border-top: 0; }
+  .row:hover { background: var(--surface-2); }
+  .row:hover .go { color: var(--ink); transform: translateX(2px); }
+  .co { font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+  .role { color: var(--ink-2); font-size: 14px; margin-top: 1px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .when { font-size: 13px; }
+  .when small { display: block; color: var(--ink-3); font-size: 12px; }
+  .next { font-size: 13.5px; color: var(--ink-2); }
+  .go { color: var(--ink-3); transition: transform .15s, color .15s; }
+  .empty { padding: 48px 24px; text-align: center; color: var(--ink-2); }
+  .empty h3 { font-family: var(--serif); font-size: 20px; color: var(--ink); margin: 0 0 6px; font-weight: 600; }
+  .linkbtn { background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+
+  .side { display: grid; gap: 20px; position: sticky; top: 20px; }
+  .panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 18px 14px; }
+  .panel h2 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .dl { display: grid; gap: 2px; }
+  .dl button { display: grid; grid-template-columns: 52px 1fr; gap: 10px; text-align: left; background: none; border: 0; padding: 8px 6px; border-radius: 8px; cursor: pointer; }
+  .dl button:hover { background: var(--surface-2); }
+  .date { font-family: var(--serif); font-size: 22px; line-height: 1; font-weight: 600; text-align: center; }
+  .date small { display: block; font-family: var(--sans); font-size: 11px; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
+  .dl .t { font-weight: 600; font-size: 14px; }
+  .dl .s { font-size: 12.5px; color: var(--ink-2); }
+  .heat { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 12px; }
+  .heat th { font-weight: 600; color: var(--ink-3); font-size: 11px; padding: 0 0 4px; }
+  .heat td.ind { color: var(--ink-2); padding-right: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
+  .heat td.c { width: 30px; height: 26px; text-align: center; border-radius: 6px; background: var(--surface-2); color: var(--ink-3); cursor: pointer; font-weight: 600; outline: 1px solid transparent; transition: outline-color .15s; }
+  .heat td.c:hover { outline-color: var(--ink-3); }
+  .heat td.c[data-n="1"] { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); color: var(--ink); }
+  .heat td.c[data-n="2"] { background: color-mix(in srgb, var(--accent) 45%, var(--surface)); color: var(--ink); }
+  .heat td.c[data-n="3"] { background: var(--accent); color: var(--on-accent); }
+  .heat td.c.on { outline: 2px solid var(--ink); }
+  .mix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .mix div { font-size: 11.5px; color: var(--ink-3); }
+  .mix b { display: block; font-family: var(--serif); font-size: 18px; color: var(--ink); font-weight: 600; }
+
+  dialog { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(540px, 100vw); max-width: 100vw; border: 0; padding: 0; background: var(--surface); color: var(--ink); box-shadow: -20px 0 60px -20px rgba(0,0,0,.35); }
+  dialog[open] { animation: slide .35s cubic-bezier(.16,1,.3,1); }
+  @keyframes slide { from { transform: translateX(24px); opacity: .4; } }
+  dialog::backdrop { background: rgba(12,12,12,.32); backdrop-filter: blur(2px); }
+  .dh { position: sticky; top: 0; z-index: 1; background: var(--surface); padding: 26px 28px 18px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+  .dh h3 { font-family: var(--serif); font-size: 28px; line-height: 1.1; margin: 0; font-weight: 600; letter-spacing: -0.02em; }
+  .dh p { margin: 4px 0 0; color: var(--ink-2); }
+  .db { padding: 6px 28px 40px; }
+  .sec { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .sec:last-child { border: 0; }
+  .sec h4 { font-family: var(--serif); font-size: 16px; margin: 0 0 10px; font-weight: 600; }
+  .sec p { margin: 0; line-height: 1.6; max-width: 65ch; }
+  .kv { display: grid; grid-template-columns: 120px 1fr; gap: 8px 14px; font-size: 14px; margin: 0; }
+  .kv dt { color: var(--ink-3); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .status-edit { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .field { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+  textarea.field { width: 100%; min-height: 96px; resize: vertical; line-height: 1.5; }
+  .addrow { display: flex; gap: 8px; margin-top: 12px; }
+  .addrow input { flex: 1; min-width: 0; }
+  .btn { border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 9px 14px; cursor: pointer; font-weight: 500; transition: border-color .15s; }
+  .btn:hover { border-color: var(--ink-3); }
+  .hint { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 5px 0; font-size: 14px; }
+  .tl li span:first-child { color: var(--ink-3); }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 8px); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 13.5px; opacity: 0; transition: opacity .2s, transform .3s cubic-bezier(.16,1,.3,1); pointer-events: none; z-index: 20; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1060px) { .grid { grid-template-columns: 1fr; } .side { position: static; grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .wrap { padding: 22px 16px 56px; }
+    .mast { grid-template-columns: 1fr; }
+    .mast-actions { justify-content: space-between; }
+    .tl-full { display: none; } .ts { display: inline; }
+    .ledger { grid-template-columns: repeat(3, 1fr); }
+    .cell { padding: 14px; border-top: 1px solid var(--line); }
+    .cell:nth-child(-n+3) { border-top: 0; }
+    .cell:nth-child(4) { border-left: 0; }
+    .cell .v { font-size: 30px; }
+    .cell .h { display: none; }
+    .side { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 14px 16px; }
+    .row .when, .row .next { grid-column: 1 / -1; }
+    .row .next:empty { display: none; }
+    .row .go { display: none; }
+    .row .st { grid-row: 1; grid-column: 2; align-self: start; }
+    .search input, .bar select, .field { font-size: 16px; min-height: 44px; }
+    .bar select { flex: 1 1 calc(50% - 5px); }
+    .dh { padding: 22px 18px 16px; } .db { padding: 4px 18px 40px; }
+    .kv { grid-template-columns: 1fr; gap: 0; } .kv dt { margin-top: 8px; }
+    .iconbtn { width: 44px; height: 44px; }
   }
-  @media (max-width: 520px) {
-    .wrap { padding: 20px 16px 48px; }
-    h1 { font-size: 28px; }
-    header.top { margin-bottom: 18px; }
-    .d-grid { grid-template-columns: 1fr; gap: 0 0; }
-    .d-grid dt { margin-top: 6px; }
-    .tl { display: none; } .ts { display: inline; }
-    .tabs { margin-bottom: 16px; }
-    .tab { flex: 1; padding: 12px 6px; text-align: center; }
-    .tab .count { margin-left: 4px; }
-    .kpis { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .kpi:last-child { grid-column: auto; }
-    .kpi { padding: 10px 12px; }
-    .kpi .label { font-size: 11.5px; line-height: 1.3; }
-    .kpi .value { font-size: 24px; }
-    .kpi .hint { display: none; }
-    .pipeline, .coverage { padding: 12px; margin-bottom: 16px; }
-    .cov { min-width: 0; table-layout: fixed; }
-    .cov th, .cov td { padding: 6px 2px; font-size: 12px; }
-    .cov th:first-child, .cov td:first-child { width: 42%; padding-left: 0; }
-    .cov .mix .muted { display: none; }
-    .coverage h3 span { display: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
+  <header class="mast">
     <div>
       <h1>Internship Tracker</h1>
-      <div class="sub" id="sub">Hong Kong · 2027</div>
+      <div class="dek" id="dek">Hong Kong, 2027</div>
     </div>
-    <div class="actions">
-      <span class="sync" id="sync" data-state="connecting" title="Connection to the shared Firebase database"><i></i><span>Connecting…</span></span>
-      <button class="btn" id="btnTheme" title="Toggle theme">Theme</button>
+    <div class="mast-actions">
+      <span class="sync" id="sync" data-state="connecting" title="Connection to the shared database"><i></i><span>Connecting…</span></span>
+      <button class="iconbtn" id="theme" aria-label="Toggle light and dark mode"></button>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Internship track"></nav>
+  <section class="ledger" id="ledger" aria-label="Summary"></section>
 
-  <section class="kpis" id="kpis"></section>
-  <section class="pipeline" id="pipeline"></section>
-  <section class="coverage" id="coverage"></section>
-
-  <div class="toolbar">
-    <input id="q" type="search" placeholder="Search company, role, notes…" aria-label="Search">
-    <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
-    <select id="fTier" aria-label="Filter by tier"><option value="">All tiers</option></select>
-    <select id="fInd" aria-label="Filter by industry"><option value="">All industries</option></select>
-    <select id="fCat" aria-label="Filter by role type"><option value="">All role types</option></select>
-    <select id="fPrio" aria-label="Filter by priority"><option value="">Any priority</option><option>high</option><option>medium</option><option>low</option></select>
-    <select id="sort" aria-label="Sort">
-      <option value="deadline">Sort: deadline</option>
-      <option value="updated">Sort: recent activity</option>
-      <option value="company">Sort: company</option>
-      <option value="tier">Sort: tier</option>
-      <option value="priority">Sort: priority</option>
-      <option value="status">Sort: status</option>
-    </select>
+  <div class="grid">
+    <main>
+      <div class="bar">
+        <label class="search"><span id="si"></span><input id="q" type="search" placeholder="Search company, role or notes" aria-label="Search"></label>
+        <select id="fTier" aria-label="Tier"><option value="">All tiers</option></select>
+        <select id="fStage" aria-label="Stage"><option value="">All stages</option></select>
+        <select id="sort" aria-label="Sort"><option value="deadline">Soonest deadline</option><option value="recent">Recently applied</option><option value="tier">Tier</option><option value="company">Company A–Z</option></select>
+      </div>
+      <div class="list" id="list"></div>
+    </main>
+    <aside class="side">
+      <section class="panel"><h2>Coming up</h2><div class="dl" id="due"></div></section>
+      <section class="panel"><h2>Coverage</h2><div id="cov"></div></section>
+    </aside>
   </div>
-
-  <div class="table" id="tableWrap"></div>
 </div>
-
-<dialog class="drawer" id="drawer" aria-labelledby="dTitle"></dialog>
+<dialog id="drawer" aria-labelledby="dt"></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
@@ -277,294 +262,198 @@ const firebaseConfig = {
 const ROOT = 'autoapply';
 const fdb = getDatabase(initializeApp(firebaseConfig));
 
-(() => {
-  const TRACKS = [
-    { key: 'all', label: 'All', short: 'All' },
-    { key: 'summer', label: 'Summer 2027', short: 'Summer' },
-    { key: 'term', label: 'Part-time (term)', short: 'Part-time' },
-    { key: 'offcycle', label: 'Off-cycle', short: 'Off-cycle' },
-  ];
-  const STATUSES = ['shortlisted','preparing','ready','applied','assessment','interview','offer','rejected','withdrawn','closed'];
-  const STATUS_LABEL = { shortlisted:'Shortlisted', preparing:'Preparing', ready:'Ready to submit', applied:'Applied', assessment:'Assessment', interview:'Interview', offer:'Offer', rejected:'Rejected', withdrawn:'Withdrawn', closed:'Closed' };
-  const STATUS_COLOR = { shortlisted:'var(--ink-3)', preparing:'var(--ink-3)', ready:'var(--warn)', applied:'var(--info)', assessment:'var(--accent)', interview:'var(--accent)', offer:'var(--good)', rejected:'var(--line)', withdrawn:'var(--line)', closed:'var(--line)' };
-  const PIPE_GROUPS = [
-    { label: 'To do', keys: ['shortlisted','preparing','ready'], color: 'var(--ink-3)' },
-    { label: 'Applied', keys: ['applied'], color: 'var(--info)' },
-    { label: 'In process', keys: ['assessment','interview'], color: 'var(--accent)' },
-    { label: 'Offer', keys: ['offer'], color: 'var(--good)' },
-    { label: 'Closed out', keys: ['rejected','withdrawn','closed'], color: 'var(--line)' },
-  ];
-  const PRIO_RANK = { high: 0, medium: 1, low: 2 };
-  const TIERS = ['Dream','Target','Moderate','Safety'];
-  const TIER_MIX = { Dream: .15, Target: .35, Moderate: .30, Safety: .20 };
-  const INDUSTRIES = ['Big Tech','Banks & Markets','Asset Management & Insurance','Consulting','Fintech & Startups','Aviation & Travel','Coffee & F&B','Luxury','Conglomerates & Retail','Research Centres'];
-  const CATEGORIES = ['AI Strategy / Consulting','AI Product','AI/ML Engineer','Startup','Fintech & Banks','Data Scientist'];
-  const LS_UI = 'autoapply.ui.v1';
+const TRACKS = [
+  { key: 'all', label: 'All', short: 'All' },
+  { key: 'summer', label: 'Summer 2027', short: 'Summer' },
+  { key: 'term', label: 'Part-time (term)', short: 'Part-time' },
+  { key: 'offcycle', label: 'Off-cycle', short: 'Off-cycle' },
+];
+const STATUSES = ['shortlisted','preparing','ready','applied','assessment','interview','offer','rejected','withdrawn','closed'];
+const STATUS_LABEL = { shortlisted:'Shortlisted', preparing:'Preparing', ready:'Ready to submit', applied:'Applied', assessment:'Assessment', interview:'Interview', offer:'Offer', rejected:'Rejected', withdrawn:'Withdrawn', closed:'Closed' };
+const STAGES = [
+  { key: 'todo', label: 'To do', statuses: ['shortlisted','preparing','ready'], color: 'var(--ink-3)' },
+  { key: 'applied', label: 'Applied', statuses: ['applied'], color: 'var(--info)' },
+  { key: 'process', label: 'In process', statuses: ['assessment','interview'], color: 'var(--accent)' },
+  { key: 'offer', label: 'Offer', statuses: ['offer'], color: 'var(--good)' },
+  { key: 'closed', label: 'Closed', statuses: ['rejected','withdrawn','closed'], color: 'var(--line-2)' },
+];
+const TIERS = ['Dream','Target','Moderate','Safety'];
+const TIER_MIX = { Dream: .15, Target: .35, Moderate: .30, Safety: .20 };
+const INDUSTRIES = ['Big Tech','Banks & Markets','Asset Management & Insurance','Consulting','Fintech & Startups','Aviation & Travel','Coffee & F&B','Luxury','Conglomerates & Retail','Research Centres'];
 
-  const $ = s => document.querySelector(s);
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const store = {
-    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
-    del(k) { try { localStorage.removeItem(k); } catch {} },
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const iso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const parse = s => { if (!s) return null; const d = new Date(s + (s.length === 10 ? 'T00:00:00' : '')); return isNaN(d) ? null : d; };
+const days = s => { const d = parse(s); return d ? Math.round((d - today()) / 864e5) : null; };
+const fmt = (s, withYear) => { const d = parse(s); return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: (withYear || d.getFullYear() !== today().getFullYear()) ? 'numeric' : undefined }) : ''; };
+const stageOf = a => STAGES.find(s => s.statuses.includes(a.status)) || STAGES[0];
+const isTodo = a => STAGES[0].statuses.includes(a.status);
+const trackLabel = k => (TRACKS.find(t => t.key === k) || {}).label || k;
+const dueText = a => {
+  if (a.rolling && !a.deadline) return { text: 'Rolling', cls: 'muted' };
+  if (!a.deadline) return { text: '', cls: 'muted' };
+  const d = days(a.deadline);
+  if (!isTodo(a)) return { text: fmt(a.deadline), cls: 'muted' };
+  if (d < 0) return { text: fmt(a.deadline) + ' · passed', cls: 'muted' };
+  return { text: fmt(a.deadline) + ' · ' + (d === 0 ? 'today' : d + 'd'), cls: d <= 7 ? 'due-soon' : d <= 21 ? 'due-mid' : '' };
+};
+const icon = name => {
+  const p = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    chevron: '<path d="m9 6 6 6-6 6"/>',
   };
+  return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${p[name]}</svg>`;
+};
 
-  let db = { meta: {}, applications: [] };
-  let loaded = false;
-  const ui = Object.assign({ track: 'all', sort: 'deadline' }, store.get(LS_UI, {}));
+let db = { meta: {}, applications: [] };
+let source = 'none';
+const st = { track: store.get('autoapply.track') || 'all', tier: '', stage: '', q: '', sort: 'deadline', cell: null };
+$('#si').outerHTML = icon('search');
+$('#fTier').insertAdjacentHTML('beforeend', TIERS.map(t => `<option>${t}</option>`).join(''));
+$('#fStage').insertAdjacentHTML('beforeend', STAGES.map(s => `<option value="${s.key}">${s.label}</option>`).join(''));
 
-  const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
-  const parseDate = s => { if (!s) return null; const d = new Date(s + (s.length === 10 ? 'T00:00:00' : '')); return isNaN(d) ? null : d; };
-  const daysUntil = s => { const d = parseDate(s); return d ? Math.round((d - today()) / 86400000) : null; };
-  const fmtDate = s => { const d = parseDate(s); return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: d.getFullYear() !== today().getFullYear() ? 'numeric' : undefined }) : ''; };
-  const isOpen = a => !['rejected','withdrawn','closed','offer'].includes(a.status);
+const apps = () => db.applications || [];
+const scoped = () => apps().filter(a => st.track === 'all' || a.track === st.track);
+function visible() {
+  const q = st.q.toLowerCase();
+  const l = scoped().filter(a => (!st.tier || a.tier === st.tier) && (!st.stage || stageOf(a).key === st.stage)
+    && (!st.cell || (a.industry === st.cell[0] && a.tier === st.cell[1]))
+    && (!q || [a.company, a.role, a.notes, a.next_action, a.industry, a.category].join(' ').toLowerCase().includes(q)));
+  const cmp = {
+    deadline: (x, y) => (isTodo(y) - isTodo(x)) || ((parse(x.deadline) || 9e15) - (parse(y.deadline) || 9e15)) || (y.applied_date || '').localeCompare(x.applied_date || ''),
+    recent: (x, y) => (y.applied_date || '').localeCompare(x.applied_date || ''),
+    tier: (x, y) => TIERS.indexOf(x.tier) - TIERS.indexOf(y.tier),
+    company: (x, y) => x.company.localeCompare(y.company),
+  }[st.sort];
+  return l.sort(cmp);
+}
 
-  function merged() { return db.applications || []; }
-  const lastActivity = a => (a.timeline || []).reduce((m, t) => (t.date > m ? t.date : m), a.applied_date || '');
+function render() {
+  const all = apps(), sc = scoped(), list = visible();
+  const submitted = sc.filter(a => !isTodo(a)).length;
+  const upd = db.meta && db.meta.updated ? ` · updated ${fmt(db.meta.updated)}` : '';
+  $('#dek').innerHTML = `Hong Kong, 2027 · <b>${sc.length}</b> role${sc.length === 1 ? '' : 's'} · <b>${submitted}</b> submitted${upd}`;
+  $('#tabs').innerHTML = TRACKS.map(t => `<button class="tab" role="tab" data-k="${t.key}" aria-selected="${st.track === t.key}"><span class="tl-full">${t.label}</span><span class="ts">${t.short}</span><span class="n">${t.key === 'all' ? all.length : all.filter(a => a.track === t.key).length}</span></button>`).join('');
 
-  function renderTabs(all) {
-    $('#tabs').innerHTML = TRACKS.map(t => {
-      const n = t.key === 'all' ? all.length : all.filter(a => a.track === t.key).length;
-      return `<button class="tab" role="tab" data-k="${t.key}" aria-selected="${ui.track === t.key}"><span class="tl">${t.label}</span><span class="ts">${t.short}</span><span class="count">${n}</span></button>`;
-    }).join('');
-  }
+  const c = k => sc.filter(a => stageOf(a).key === k).length;
+  const due14 = sc.filter(a => isTodo(a) && a.deadline && days(a.deadline) >= 0 && days(a.deadline) <= 14).sort((a, b) => days(a.deadline) - days(b.deadline));
+  const tot = sc.length || 1;
+  const cells = [
+    ['To do', c('todo'), 'Not submitted yet'],
+    ['Submitted', submitted, sc.length ? Math.round(submitted / sc.length * 100) + '% of tracked' : 'Nothing tracked yet'],
+    ['In process', c('process'), 'Assessments, interviews'],
+    ['Offers', c('offer'), c('offer') ? 'Reply before the deadline' : 'None yet'],
+    ['Due in 14 days', due14.length, due14.length ? 'Next: ' + due14[0].company : 'Nothing urgent'],
+  ];
+  $('#ledger').innerHTML = cells.map(([k, v, h]) => `<div class="cell"><div class="v">${v}</div><div class="k">${k}</div><div class="h">${esc(h)}</div></div>`).join('')
+    + `<div class="flow" role="img" aria-label="Pipeline: ${STAGES.map(s => `${s.label} ${c(s.key)}`).join(', ')}">${STAGES.map(s => `<span style="width:${c(s.key) / tot * 100}%;background:${s.color}" title="${s.label}: ${c(s.key)}"></span>`).join('')}</div>`;
 
-  function renderKpis(list) {
-    const applied = list.filter(a => !['shortlisted','preparing','ready'].includes(a.status)).length;
-    const active = list.filter(a => ['assessment','interview'].includes(a.status)).length;
-    const offers = list.filter(a => a.status === 'offer').length;
-    const due = list.filter(a => isOpen(a) && ['shortlisted','preparing','ready'].includes(a.status) && (d => d !== null && d >= 0 && d <= 14)(daysUntil(a.deadline)));
-    const next = due.sort((x, y) => daysUntil(x.deadline) - daysUntil(y.deadline))[0];
-    const k = (label, value, hint = '') => `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="hint">${hint || '&nbsp;'}</div></div>`;
-    $('#kpis').innerHTML =
-      k('Tracked', list.length, `${list.filter(a => ['shortlisted','preparing','ready'].includes(a.status)).length} not yet submitted`) +
-      k('Submitted', applied, list.length ? `${Math.round(applied / list.length * 100)}% of tracked` : '') +
-      k('In process', active, 'Assessments + interviews') +
-      k('Offers', offers) +
-      k('Due in 14 days', due.length, next ? `Next: ${esc(next.company)}, ${fmtDate(next.deadline)}` : 'Nothing urgent');
-  }
+  if (source === 'none') $('#list').innerHTML = '<div class="empty"><h3>Loading your applications…</h3></div>';
+  else if (!all.length) $('#list').innerHTML = '<div class="empty"><h3>No applications yet</h3><p>Roles appear here as soon as they’re added to the tracker.</p></div>';
+  else if (!list.length) $('#list').innerHTML = `<div class="empty"><h3>Nothing matches</h3><p>${sc.length ? '<button class="linkbtn" id="clear">Clear filters</button>' : 'No roles in this track yet.'}</p></div>`;
+  else $('#list').innerHTML = list.map(a => {
+    const d = dueText(a);
+    const when = a.applied_date ? `Applied ${fmt(a.applied_date)}<small>${d.text ? 'Deadline ' + d.text : ''}</small>`
+      : (d.text ? `<span class="${d.cls}">${d.text}</span><small>deadline</small>` : '<span class="muted">No deadline</span>');
+    return `<div class="row" tabindex="0" data-id="${esc(a.id)}">
+      <div><div class="co">${esc(a.company)}</div><div class="role">${esc(a.role)}</div>
+        <div class="tags"><span class="tier t-${esc(a.tier)}">${esc(a.tier)}</span><span class="tag">${esc(a.industry)}</span>${st.track === 'all' ? `<span class="tag">${trackLabel(a.track)}</span>` : ''}</div></div>
+      <div class="st"><span class="pill s-${esc(a.status)}">${STATUS_LABEL[a.status] || esc(a.status)}</span></div>
+      <div class="when">${when}</div>
+      <div class="next">${esc(a.next_action || '')}</div>
+      <div class="go">${icon('chevron')}</div></div>`;
+  }).join('');
 
-  function renderPipeline(list) {
-    const total = list.length || 1;
-    const groups = PIPE_GROUPS.map(g => ({ ...g, n: list.filter(a => g.keys.includes(a.status)).length }));
-    $('#pipeline').innerHTML =
-      `<div class="bar" role="img" aria-label="Pipeline: ${groups.map(g => `${g.label} ${g.n}`).join(', ')}">${groups.filter(g => g.n).map(g => `<span style="width:${g.n / total * 100}%;background:${g.color}" title="${g.label}: ${g.n}"></span>`).join('')}</div>` +
-      `<div class="legend">${groups.map(g => `<span><i style="background:${g.color}"></i>${g.label} <b>${g.n}</b></span>`).join('')}</div>`;
-  }
+  const up = sc.filter(a => isTodo(a) && a.deadline && days(a.deadline) >= 0).sort((a, b) => days(a.deadline) - days(b.deadline)).slice(0, 5);
+  $('#due').innerHTML = up.length ? up.map(a => { const dd = parse(a.deadline), n = days(a.deadline);
+    return `<button data-id="${esc(a.id)}"><div class="date">${dd.getDate()}<small>${dd.toLocaleDateString('en-GB', { month: 'short' })}</small></div><div><div class="t">${esc(a.company)}</div><div class="s"><span class="${n <= 7 ? 'due-soon' : n <= 21 ? 'due-mid' : ''}">${n === 0 ? 'Today' : 'In ' + n + ' day' + (n === 1 ? '' : 's')}</span> · ${STATUS_LABEL[a.status]}</div></div></button>`; }).join('')
+    : '<p class="muted" style="margin:0;font-size:14px">No upcoming deadlines. Rolling roles don’t appear here.</p>';
 
-  function renderCoverage(list) {
-    const inds = ((db.meta && db.meta.schema && db.meta.schema.industry) || []);
-    const n = list.length;
-    const cell = (ind, t) => list.filter(a => a.industry === ind && a.tier === t).length;
-    const rows = inds.map(ind => {
-      const total = list.filter(a => a.industry === ind).length;
-      return `<tr><td>${esc(ind)}</td>${TIERS.map(t => { const c = cell(ind, t); return `<td class="cell ${c ? '' : 'zero'}" data-ind="${esc(ind)}" data-tier="${t}" title="${esc(ind)} · ${t}">${c || '·'}</td>`; }).join('')}<td class="${total ? '' : 'zero'}"><b>${total || '·'}</b></td></tr>`;
-    }).join('');
-    const mix = TIERS.map(t => { const c = list.filter(a => a.tier === t).length; return `<td><b>${n ? Math.round(c / n * 100) : 0}%</b> <span class="muted">/ ${TIER_MIX[t] * 100}%</span></td>`; }).join('');
-    $('#coverage').innerHTML = `<h3>Coverage by industry × tier <span>click a cell to filter</span></h3><div class="cov-scroll"><table class="cov">
-      <thead><tr><th>Industry</th>${TIERS.map(t => `<th title="${t}"><span class="tier t-${t}"><span class="tl">${t}</span><span class="ts">${t[0]}</span></span></th>`).join('')}<th><span class="tl">Total</span><span class="ts">All</span></th></tr></thead>
-      <tbody>${rows}<tr class="mix"><td>Mix (actual / target)</td>${mix}<td></td></tr></tbody></table></div>`;
-  }
+  $('#cov').innerHTML = `<table class="heat"><thead><tr><th></th>${TIERS.map(t => `<th title="${t}">${t[0]}</th>`).join('')}</tr></thead><tbody>${INDUSTRIES.map(i => `<tr><td class="ind" title="${i}">${i}</td>${TIERS.map(t => { const n = sc.filter(a => a.industry === i && a.tier === t).length; const on = st.cell && st.cell[0] === i && st.cell[1] === t; return `<td class="c${on ? ' on' : ''}" data-n="${Math.min(n, 3)}" data-i="${i}" data-t="${t}" title="${i} · ${t}: ${n}">${n || ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
+    <div class="mix">${TIERS.map(t => `<div><b>${Math.round(sc.filter(a => a.tier === t).length / tot * 100)}%</b>${t} · aim ${TIER_MIX[t] * 100}%</div>`).join('')}</div>`;
+  $('#theme').innerHTML = icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon');
 
-  function filtered(all) {
-    const q = $('#q').value.trim().toLowerCase();
-    const fs = $('#fStatus').value, fc = $('#fCat').value, fp = $('#fPrio').value, ft = $('#fTier').value, fi = $('#fInd').value;
-    let list = all.filter(a => (ui.track === 'all' || a.track === ui.track));
-    const scoped = list;
-    list = list.filter(a =>
-      (!fs || a.status === fs) && (!fc || a.category === fc) && (!fp || a.priority === fp) && (!ft || a.tier === ft) && (!fi || a.industry === fi) &&
-      (!q || [a.company, a.role, a.category, a.industry, a.tier, a.notes, a.next_action, a.jd_summary].join(' ').toLowerCase().includes(q)));
-    const cmp = {
-      deadline: (x, y) => (isOpen(y) - isOpen(x)) || ((parseDate(x.deadline) || 9e15) - (parseDate(y.deadline) || 9e15)),
-      updated: (x, y) => lastActivity(y).localeCompare(lastActivity(x)),
-      company: (x, y) => x.company.localeCompare(y.company),
-      priority: (x, y) => (PRIO_RANK[x.priority] ?? 3) - (PRIO_RANK[y.priority] ?? 3),
-      tier: (x, y) => TIERS.indexOf(x.tier) - TIERS.indexOf(y.tier),
-      status: (x, y) => STATUSES.indexOf(x.status) - STATUSES.indexOf(y.status),
-    }[ui.sort];
-    return { scoped, list: list.sort(cmp) };
-  }
+  const dlg = $('#drawer');
+  if (dlg.open && dlg.dataset.id && !['eNotes', 'eEvent'].includes(document.activeElement?.id)) openDrawer(dlg.dataset.id);
+}
 
-  function deadlineCell(a) {
-    if (a.rolling && !a.deadline) return '<span class="muted rolling">Rolling</span>';
-    if (!a.deadline) return '<span class="muted">—</span>';
-    const d = daysUntil(a.deadline);
-    let cls = '', rel = '';
-    if (isOpen(a) && ['shortlisted','preparing','ready'].includes(a.status)) {
-      if (d < 0) { cls = 'muted'; rel = 'passed'; }
-      else if (d <= 7) { cls = 'due-soon'; rel = d === 0 ? 'today' : `${d}d left`; }
-      else if (d <= 21) { cls = 'due-mid'; rel = `${d}d left`; }
-      else rel = `${d}d left`;
-    }
-    return `<span class="num ${cls}">${fmtDate(a.deadline)}</span>${rel ? `<div class="muted" style="font-size:12px">${rel}</div>` : ''}`;
-  }
+function openDrawer(id) {
+  const a = apps().find(x => x.id === id); if (!a) return;
+  const d = dueText(a), ci = a.company_info || {}, docs = a.documents || {};
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  const onPages = location.hostname.endsWith('github.io');
+  const docLink = p => p ? (onPages ? esc(p.split('/').pop()) : `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(p.split('/').pop())}</a>`) : '';
+  const tl = [...(a.timeline || [])].sort((x, y) => (x.date || '').localeCompare(y.date || ''));
+  $('#drawer').innerHTML = `<div class="dh"><div><h3 id="dt">${esc(a.company)}</h3><p>${esc(a.role)}</p></div><button class="iconbtn" data-close aria-label="Close">${icon('close')}</button></div>
+  <div class="db">
+    <div class="sec">
+      <div class="status-edit"><select class="field" id="eStatus" aria-label="Status">${STATUSES.map(s => `<option value="${s}" ${s === a.status ? 'selected' : ''}>${STATUS_LABEL[s]}</option>`).join('')}</select><span class="tier t-${esc(a.tier)}">${esc(a.tier)}</span></div>
+      <dl class="kv">${row('Track', trackLabel(a.track))}${row('Industry', esc(a.industry))}${row('Role type', esc(a.category))}${row('Location', esc(a.location))}${row('Deadline', d.text ? `<span class="${d.cls}">${d.text}</span>` : '')}${row('Applied', fmt(a.applied_date, true))}${row('Portal', esc(a.portal))}${row('Posting', a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">Open job posting</a>` : '')}${row('Next step', esc(a.next_action))}</dl>
+    </div>
+    ${a.jd_summary ? `<div class="sec"><h4>The role</h4><p>${esc(a.jd_summary)}</p>${(a.requirements || []).length ? `<ul style="margin:10px 0 0;padding-left:18px">${a.requirements.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+    ${a.fit_notes ? `<div class="sec"><h4>Why it fits</h4><p>${esc(a.fit_notes)}</p></div>` : ''}
+    ${ci.about ? `<div class="sec"><h4>Company</h4><p>${esc(ci.about)}</p></div>` : ''}
+    ${(docs.cover_letter || docs.cv) ? `<div class="sec"><h4>Documents</h4><dl class="kv">${row('Cover letter', docLink(docs.cover_letter))}${row('CV', docLink(docs.cv))}</dl></div>` : ''}
+    <div class="sec"><h4>Timeline</h4>${tl.length ? `<ul class="tl">${tl.map(t => `<li><span>${fmt(t.date)}</span><span>${esc(t.event)}</span></li>`).join('')}</ul>` : '<p class="muted">No events yet.</p>'}
+      <div class="addrow"><input class="field" id="eEvent" placeholder="Add an event, e.g. HireVue invite received" aria-label="New timeline event"><button class="btn" id="eAdd">Add</button></div></div>
+    <div class="sec"><h4>Notes</h4><textarea class="field" id="eNotes" aria-label="Notes">${esc(a.notes)}</textarea>
+      <div class="hint">Changes save to the shared database straight away.</div></div>
+  </div>`;
+  const dlg = $('#drawer'); dlg.dataset.id = id; if (!dlg.open) dlg.showModal();
 
-  function renderTable(list, scopedCount) {
-    if (!db.applications.length) {
-      $('#tableWrap').innerHTML = `<div class="empty"><h3>No applications yet</h3><p>Claude adds each role to <code>data/applications.json</code> as it's shortlisted, then runs <code>npm run sync</code>.<br>Refresh this page to see the latest.</p></div>`;
-      return;
-    }
-    if (!list.length) {
-      $('#tableWrap').innerHTML = `<div class="empty"><h3>Nothing matches</h3><p>${scopedCount ? 'Try clearing the filters.' : 'No roles in this track yet.'}</p></div>`;
-      return;
-    }
-    const trackName = k => (TRACKS.find(t => t.key === k) || {}).label || k;
-    $('#tableWrap').innerHTML = `<table><thead><tr>
-      <th>Company &amp; role</th><th>Tier</th><th>Status</th><th>Deadline</th><th>Applied</th><th>Priority</th><th>Next action</th></tr></thead><tbody>
-      ${list.map(a => `<tr data-id="${esc(a.id)}" tabindex="0">
-        <td class="c-main"><div class="co">${esc(a.company)}${a._edited ? '<span class="edited" title="Has local edits not yet exported">● edited</span>' : ''}</div><div class="role">${esc(a.role)}</div>
-          ${a.industry ? `<span class="tag">${esc(a.industry)}</span> ` : ''}${a.category ? `<span class="tag">${esc(a.category)}</span> ` : ''}${ui.track === 'all' ? `<span class="tag">${esc(trackName(a.track))}</span>` : ''}</td>
-        <td data-l="Tier">${a.tier ? `<span class="tier t-${esc(a.tier)}">${esc(a.tier)}</span>` : ''}</td>
-        <td data-l="Status"><span class="pill s-${esc(a.status)}">${esc(STATUS_LABEL[a.status] || a.status)}</span></td>
-        <td data-l="Deadline">${deadlineCell(a)}</td>
-        <td data-l="Applied" class="num">${a.applied_date ? fmtDate(a.applied_date) : '<span class="muted">—</span>'}</td>
-        <td data-l="Priority"><span class="prio p-${esc(a.priority)}">${esc(a.priority || '')}</span></td>
-        <td data-l="Next" style="max-width:260px">${esc(a.next_action || '')}</td>
-      </tr>`).join('')}</tbody></table>`;
-  }
-
-  function openDrawer(id) {
-    const a = merged().find(x => x.id === id);
-    if (!a) return;
-    const ci = a.company_info || {}, docs = a.documents || {};
-    const link = (p, label) => p ? `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(label || p)}</a>` : '<span class="muted">—</span>';
-    const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
-    const tl = [...(a.timeline || [])].sort((x, y) => (x.date || '').localeCompare(y.date || ''));
-    $('#drawer').innerHTML = `
-      <div class="d-head">
-        <h2 id="dTitle">${esc(a.company)}</h2>
-        <div class="role">${esc(a.role)}</div>
-        <button class="d-close" aria-label="Close" data-close>×</button>
-      </div>
-      <div class="d-body">
-        <div class="d-sec">
-          <h4>Status</h4>
-          <div class="edit-row">
-            <select id="eStatus" aria-label="Status">${STATUSES.map(s => `<option value="${s}" ${s === a.status ? 'selected' : ''}>${STATUS_LABEL[s]}</option>`).join('')}</select>
-            ${a.priority ? `<span class="prio p-${esc(a.priority)}">${esc(a.priority)} priority</span>` : ''}
-          </div>
-          <dl class="d-grid">
-            ${row('Track', esc((TRACKS.find(t => t.key === a.track) || {}).label || a.track))}
-            ${row('Tier', a.tier ? `<span class="tier t-${esc(a.tier)}">${esc(a.tier)}</span>` : '')}
-            ${row('Industry', esc(a.industry))}
-            ${row('Role type', esc(a.category))}
-            ${row('Location', esc(a.location))}
-            ${row('Deadline', a.deadline ? esc(fmtDate(a.deadline)) + (daysUntil(a.deadline) >= 0 ? ` <span class="muted">(${daysUntil(a.deadline)} days)</span>` : '') : (a.rolling ? 'Rolling' : ''))}
-            ${row('Applied', esc(fmtDate(a.applied_date)))}
-            ${row('Portal', esc(a.portal))}
-            ${row('Posting', a.url ? link(a.url, 'Open job posting ↗') : '')}
-            ${row('Next action', esc(a.next_action))}
-          </dl>
-        </div>
-        ${(ci.about || ci.industry || ci.size || ci.website) ? `<div class="d-sec"><h4>Company</h4>
-          ${ci.about ? `<p>${esc(ci.about)}</p>` : ''}
-          <dl class="d-grid">${row('Industry', esc(ci.industry))}${row('Size', esc(ci.size))}${row('Website', ci.website ? link(ci.website) : '')}</dl></div>` : ''}
-        ${(a.jd_summary || (a.requirements || []).length) ? `<div class="d-sec"><h4>Role</h4>
-          ${a.jd_summary ? `<p>${esc(a.jd_summary)}</p>` : ''}
-          ${(a.requirements || []).length ? `<ul>${a.requirements.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}</div>` : ''}
-        ${a.fit_notes ? `<div class="d-sec"><h4>Why it fits</h4><p>${esc(a.fit_notes)}</p></div>` : ''}
-        <div class="d-sec"><h4>Documents</h4>
-          <dl class="d-grid">
-            ${row('Cover letter', link(docs.cover_letter, (docs.cover_letter || '').split('/').pop()))}
-            ${row('CV', link(docs.cv, (docs.cv || '').split('/').pop()))}
-            ${row('Submission', docs.screenshot ? link(docs.screenshot, 'Screenshot') : '')}
-            ${row('Folder', docs.folder ? link(docs.folder) : '')}
-          </dl>
-        </div>
-        <div class="d-sec"><h4>Timeline</h4>
-          ${tl.length ? `<ul class="timeline">${tl.map(t => `<li><span class="num">${esc(fmtDate(t.date))}</span><span>${esc(t.event)}</span></li>`).join('')}</ul>` : '<p class="muted">No events yet.</p>'}
-          <div class="edit-row" style="margin-top:10px">
-            <input id="eEvent" placeholder="Add event, e.g. HireVue invite received" style="flex:1 1 200px;min-width:0" aria-label="New timeline event">
-            <button class="btn" id="eAddEvent">Add</button>
-          </div>
-        </div>
-        <div class="d-sec"><h4>Notes</h4>
-          <textarea id="eNotes" aria-label="Notes">${esc(a.notes)}</textarea>
-          <div class="note-local">Changes save to the shared database straight away, and Claude picks them up on the next sync.</div>
-        </div>
-      </div>`;
-    const dlg = $('#drawer');
-    dlg.dataset.id = id;
-    if (!dlg.open) dlg.showModal();
-
-    const day = () => new Date().toISOString().slice(0, 10);
-    const save = (fields, msg) => {
-      if (!loaded || db._source !== 'firebase') { toast('Offline: changes can only be saved when connected'); return Promise.resolve(); }
-      return update(ref(fdb, `${ROOT}/applications/${id}`), { ...fields, updated_at: Date.now() })
-        .then(() => toast(msg)).catch(err => { console.error(err); toast('Could not save: ' + err.message); });
-    };
-    $('#eStatus').onchange = e => {
-      const s = e.target.value;
-      const timeline = [...(a.timeline || []), { date: day(), event: `Status → ${STATUS_LABEL[s]}` }];
-      const extra = (s === 'applied' && !a.applied_date) ? { applied_date: day() } : {};
-      save({ status: s, timeline, ...extra }, 'Status updated');
-    };
-    $('#eNotes').onchange = e => { save({ notes: e.target.value }, 'Notes saved'); };
-    const addEv = () => {
-      const v = $('#eEvent').value.trim(); if (!v) return;
-      save({ timeline: [...(a.timeline || []), { date: day(), event: v }] }, 'Event added');
-    };
-    $('#eAddEvent').onclick = addEv;
-    $('#eEvent').onkeydown = e => { if (e.key === 'Enter') addEv(); };
-  }
-
-  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1600); }
-
-  function render() {
-    const all = merged();
-    const { scoped, list } = filtered(all);
-    renderTabs(all);
-    renderKpis(scoped);
-    renderPipeline(scoped);
-    renderCoverage(scoped);
-    renderTable(list, scoped.length);
-    const dlg = $('#drawer'); if (dlg.open && dlg.dataset.id && document.activeElement?.id !== 'eNotes' && document.activeElement?.id !== 'eEvent') openDrawer(dlg.dataset.id);
-    $('#sub').innerHTML = `Hong Kong · 2027 · <b>${all.length}</b> role${all.length === 1 ? '' : 's'} tracked${db.meta && db.meta.updated ? ` · data updated ${esc(fmtDate(db.meta.updated))}` : ''}`;
-  }
-
-  // Init controls
-  $('#fStatus').insertAdjacentHTML('beforeend', STATUSES.map(s => `<option value="${s}">${STATUS_LABEL[s]}</option>`).join(''));
-  $('#fCat').insertAdjacentHTML('beforeend', CATEGORIES.map(c => `<option>${esc(c)}</option>`).join(''));
-  $('#fTier').insertAdjacentHTML('beforeend', TIERS.map(t => `<option>${t}</option>`).join(''));
-  $('#fInd').insertAdjacentHTML('beforeend', INDUSTRIES.map(i => `<option>${esc(i)}</option>`).join(''));
-  $('#sort').value = ui.sort;
-
-  $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; ui.track = b.dataset.k; store.set(LS_UI, ui); render(); });
-  ['#q', '#fStatus', '#fCat', '#fPrio', '#fTier', '#fInd'].forEach(s => $(s).addEventListener('input', render));
-  $('#sort').addEventListener('change', e => { ui.sort = e.target.value; store.set(LS_UI, ui); render(); });
-  $('#coverage').addEventListener('click', e => { const c = e.target.closest('td.cell'); if (!c) return;
-    const same = $('#fInd').value === c.dataset.ind && $('#fTier').value === c.dataset.tier;
-    $('#fInd').value = same ? '' : c.dataset.ind; $('#fTier').value = same ? '' : c.dataset.tier; render(); });
-  $('#tableWrap').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) openDrawer(tr.dataset.id); });
-  $('#tableWrap').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-id]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDrawer(tr.dataset.id); } });
-  $('#drawer').addEventListener('click', e => { if (e.target.matches('[data-close]') || e.target === $('#drawer')) $('#drawer').close(); });
-
-  $('#btnTheme').onclick = () => {
-    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    const next = cur === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next; ui.theme = next; store.set(LS_UI, ui);
+  const save = (fields, msg) => {
+    if (source !== 'firebase') { toast('Offline: changes can be saved once you’re connected'); return; }
+    update(ref(fdb, `${ROOT}/applications/${id}`), { ...fields, updated_at: Date.now() }).then(() => toast(msg)).catch(err => { console.error(err); toast('Couldn’t save: ' + err.message); });
   };
-  if (ui.theme) document.documentElement.dataset.theme = ui.theme;
+  $('#eStatus').onchange = e => {
+    const s = e.target.value;
+    const extra = (s === 'applied' && !a.applied_date) ? { applied_date: iso() } : {};
+    save({ status: s, timeline: [...(a.timeline || []), { date: iso(), event: `Status → ${STATUS_LABEL[s]}` }], ...extra }, 'Status updated');
+  };
+  $('#eNotes').onchange = e => save({ notes: e.target.value }, 'Notes saved');
+  const addEv = () => { const v = $('#eEvent').value.trim(); if (!v) return; save({ timeline: [...(a.timeline || []), { date: iso(), event: v }] }, 'Event added'); };
+  $('#eAdd').onclick = addEv;
+  $('#eEvent').onkeydown = e => { if (e.key === 'Enter') addEv(); };
+}
 
-  function setSync(state, text) { const el = $('#sync'); el.dataset.state = state; el.querySelector('span').textContent = text; }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); }
+function setSync(state, text) { const el = $('#sync'); el.dataset.state = state; el.querySelector('span').textContent = text; }
 
-  render();
-  onValue(ref(fdb, ROOT), snap => {
-    const v = snap.val() || {};
-    const apps = Object.entries(v.applications || {}).map(([id, a]) => ({ id, ...a }));
-    db = { meta: v.meta || {}, applications: apps, _source: 'firebase' };
-    loaded = true; setSync('live', 'Live · synced'); render();
-  }, err => { console.error(err); setSync('error', 'Database error'); });
-  onValue(ref(fdb, '.info/connected'), s => { if (loaded) setSync(s.val() ? 'live' : 'offline', s.val() ? 'Live · synced' : 'Offline'); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('.tab[data-k]'); if (t) { st.track = t.dataset.k; store.set('autoapply.track', st.track); render(); return; }
+  if (e.target.closest('#clear')) { Object.assign(st, { tier: '', stage: '', q: '', cell: null }); $('#q').value = ''; $('#fTier').value = ''; $('#fStage').value = ''; render(); return; }
+  const c = e.target.closest('td.c'); if (c) { const same = st.cell && st.cell[0] === c.dataset.i && st.cell[1] === c.dataset.t; st.cell = same ? null : [c.dataset.i, c.dataset.t]; render(); return; }
+  if (e.target.closest('[data-close]') || e.target === $('#drawer')) { $('#drawer').close(); return; }
+  const r = e.target.closest('[data-id]'); if (r && !e.target.closest('dialog')) openDrawer(r.dataset.id);
+});
+document.addEventListener('keydown', e => { const r = e.target.closest('.row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDrawer(r.dataset.id); } });
+$('#q').oninput = e => { st.q = e.target.value; render(); };
+$('#fTier').onchange = e => { st.tier = e.target.value; render(); };
+$('#fStage').onchange = e => { st.stage = e.target.value; render(); };
+$('#sort').onchange = e => { st.sort = e.target.value; render(); };
+$('#theme').onclick = () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; store.set('autoapply.theme', n); render(); };
 
-  // Local fallback: when opened from the AutoApply folder without network, use the synced copy.
-  setTimeout(() => {
-    if (loaded || location.hostname.endsWith('github.io')) return;
-    const sc = document.createElement('script'); sc.src = 'data/applications.js';
-    sc.onload = () => { if (!loaded && window.APP_DATA) { db = { ...window.APP_DATA, _source: 'local' }; setSync('offline', 'Offline · local copy'); render(); } };
-    document.head.appendChild(sc);
-  }, 6000);
-})();
+render();
+onValue(ref(fdb, ROOT), snap => {
+  const v = snap.val() || {};
+  db = { meta: v.meta || {}, applications: Object.entries(v.applications || {}).map(([id, a]) => ({ id, ...a })) };
+  source = 'firebase'; setSync('live', 'Live · synced'); render();
+}, err => { console.error(err); setSync('error', 'Database error'); });
+onValue(ref(fdb, '.info/connected'), s => { if (source === 'firebase') setSync(s.val() ? 'live' : 'offline', s.val() ? 'Live · synced' : 'Offline'); });
+
+// Offline fallback when opened from the AutoApply folder: use the last synced local copy (read-only).
+setTimeout(() => {
+  if (source !== 'none' || location.hostname.endsWith('github.io')) return;
+  const sc = document.createElement('script'); sc.src = 'data/applications.js';
+  sc.onload = () => { if (source === 'none' && window.APP_DATA) { db = window.APP_DATA; source = 'local'; setSync('offline', 'Offline · local copy'); render(); } };
+  document.head.appendChild(sc);
+}, 6000);
 </script>
 </body>
 </html>
