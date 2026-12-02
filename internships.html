@@ -101,7 +101,8 @@
   /* Summary as a funnel: stages left to right, each with its own share segment; "due" set apart */
   .ledger { display: grid; grid-template-columns: repeat(4, 1fr) auto; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .ledger .st { position: relative; padding: 18px 22px 22px; }
-  .ledger .st + .st::before { content: ""; position: absolute; left: -9px; top: 50%; width: 16px; height: 16px; transform: translateY(-60%) rotate(45deg); border-top: 1px solid var(--line-2); border-right: 1px solid var(--line-2); background: var(--surface); }
+  .ledger .st + .st { padding-left: 46px; }
+  .ledger .st + .st::before { content: ""; position: absolute; left: 0; top: calc(50% - 3px); width: 10px; height: 10px; transform: translate(-50%, -50%) rotate(45deg); border-top: 1.5px solid var(--ink-3); border-right: 1.5px solid var(--ink-3); opacity: .55; }
   .ledger .n { font-family: var(--serif); font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
   .ledger .l { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
   .ledger .seg { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--muted-soft); }
@@ -190,7 +191,7 @@
     .tl-full { display: none; } .ts { display: inline; }
     .ledger { grid-template-columns: 1fr 1fr; }
     .ledger .st + .st::before { display: none; }
-    .ledger .st { border-top: 1px solid var(--line); padding: 14px 16px 18px; }
+    .ledger .st, .ledger .st + .st { border-top: 1px solid var(--line); padding: 14px 16px 18px; }
     .ledger .st:nth-child(-n+2) { border-top: 0; }
     .ledger .st:nth-child(even) { border-left: 1px solid var(--line); }
     .ledger .n { font-size: 30px; }
