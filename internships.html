@@ -98,14 +98,18 @@
   .tab .n { margin-left: 6px; opacity: .6; font-size: 12.5px; }
   .ts { display: none; }
 
-  .ledger { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-  .cell { padding: 18px 20px 16px; border-left: 1px solid var(--line); }
-  .cell:first-child { border-left: 0; }
-  .cell .v { font-family: var(--serif); font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
-  .cell .k { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
-  .cell .h { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
-  .flow { grid-column: 1 / -1; display: flex; height: 6px; background: var(--muted-soft); }
-  .flow span { display: block; height: 100%; transition: width .6s cubic-bezier(.16,1,.3,1); }
+  /* Summary as a funnel: stages left to right, each with its own share segment; "due" set apart */
+  .ledger { display: grid; grid-template-columns: repeat(4, 1fr) auto; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .ledger .st { position: relative; padding: 18px 22px 22px; }
+  .ledger .st + .st::before { content: ""; position: absolute; left: -9px; top: 50%; width: 16px; height: 16px; transform: translateY(-60%) rotate(45deg); border-top: 1px solid var(--line-2); border-right: 1px solid var(--line-2); background: var(--surface); }
+  .ledger .n { font-family: var(--serif); font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+  .ledger .l { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+  .ledger .seg { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--muted-soft); }
+  .ledger .seg i { display: block; height: 100%; transition: width .6s cubic-bezier(.16,1,.3,1); }
+  .ledger .due { padding: 18px 22px; border-left: 1px solid var(--line); background: var(--surface-2); display: grid; align-content: center; min-width: 190px; }
+  .ledger .due .n { font-size: 28px; }
+  .ledger .due .l { margin-top: 4px; }
+  .ledger .due.hot .n { color: var(--danger); }
 
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; margin-top: 28px; align-items: start; }
   .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
@@ -184,12 +188,13 @@
   @media (max-width: 760px) {
     .wrap { padding: 22px 16px 56px; }
     .tl-full { display: none; } .ts { display: inline; }
-    .ledger { grid-template-columns: repeat(3, 1fr); }
-    .cell { padding: 14px; border-top: 1px solid var(--line); }
-    .cell:nth-child(-n+3) { border-top: 0; }
-    .cell:nth-child(4) { border-left: 0; }
-    .cell .v { font-size: 30px; }
-    .cell .h { display: none; }
+    .ledger { grid-template-columns: 1fr 1fr; }
+    .ledger .st + .st::before { display: none; }
+    .ledger .st { border-top: 1px solid var(--line); padding: 14px 16px 18px; }
+    .ledger .st:nth-child(-n+2) { border-top: 0; }
+    .ledger .st:nth-child(even) { border-left: 1px solid var(--line); }
+    .ledger .n { font-size: 30px; }
+    .ledger .due { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline; padding: 14px 16px; min-width: 0; }
     .side { grid-template-columns: 1fr; }
     .row { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 14px 16px; }
     .row .when, .row .next { grid-column: 1 / -1; }
@@ -335,15 +340,9 @@ function render() {
   const c = k => sc.filter(a => stageOf(a).key === k).length;
   const due14 = sc.filter(a => isTodo(a) && a.deadline && days(a.deadline) >= 0 && days(a.deadline) <= 14).sort((a, b) => days(a.deadline) - days(b.deadline));
   const tot = sc.length || 1;
-  const cells = [
-    ['To do', c('todo'), 'Not submitted yet'],
-    ['Submitted', submitted, sc.length ? Math.round(submitted / sc.length * 100) + '% of tracked' : 'Nothing tracked yet'],
-    ['In process', c('process'), 'Assessments, interviews'],
-    ['Offers', c('offer'), c('offer') ? 'Reply before the deadline' : 'None yet'],
-    ['Due in 14 days', due14.length, due14.length ? 'Next: ' + due14[0].company : 'Nothing urgent'],
-  ];
-  $('#ledger').innerHTML = cells.map(([k, v, h]) => `<div class="cell"><div class="v">${v}</div><div class="k">${k}</div><div class="h">${esc(h)}</div></div>`).join('')
-    + `<div class="flow" role="img" aria-label="Pipeline: ${STAGES.map(s => `${s.label} ${c(s.key)}`).join(', ')}">${STAGES.map(s => `<span style="width:${c(s.key) / tot * 100}%;background:${s.color}" title="${s.label}: ${c(s.key)}"></span>`).join('')}</div>`;
+  const stages = [['To do', c('todo'), 'var(--ink-3)'], ['Submitted', submitted, 'var(--info)'], ['In process', c('process'), 'var(--accent)'], ['Offers', c('offer'), 'var(--good)']];
+  $('#ledger').innerHTML = stages.map(([l, n, col]) => `<div class="st"><div class="n">${n}</div><div class="l">${l}</div><div class="seg" title="${Math.round(n / tot * 100)}% of tracked"><i style="width:${n / tot * 100}%;background:${col}"></i></div></div>`).join('')
+    + `<div class="due${due14.length ? ' hot' : ''}"><div class="n">${due14.length}</div><div class="l">due in 14 days · ${due14.length ? 'next ' + esc(due14[0].company) : 'nothing urgent'}</div></div>`;
 
   if (source === 'none') $('#list').innerHTML = '<div class="empty"><h3>Loading your applications…</h3></div>';
   else if (!all.length) $('#list').innerHTML = '<div class="empty"><h3>No applications yet</h3><p>Roles appear here as soon as they’re added to the tracker.</p></div>';
