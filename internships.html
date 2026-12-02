@@ -167,21 +167,54 @@
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 8px; font-size: 13.5px; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.show { opacity: 1; }
 
+  .ts { display: none; }
   @media (max-width: 860px) {
     .kpis { grid-template-columns: repeat(2, 1fr); }
     .kpi:last-child { grid-column: span 2; }
-    thead { display: none; }
-    table, tbody, tr, td { display: block; width: 100%; }
-    tbody tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
-    td { border: 0; padding: 2px 0; }
-    td[data-l]::before { content: attr(data-l) ": "; color: var(--ink-3); font-size: 12.5px; }
-    td.c-main::before { content: none; }
+    /* application list → compact cards (scoped so the coverage grid stays a table) */
+    .table thead { display: none; }
+    .table table, .table tbody, .table td { display: block; width: auto; }
+    .table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .table tbody tr:last-child { border-bottom: 0; }
+    .table td { border: 0; padding: 0; font-size: 13.5px; }
+    .table td.c-main { flex-basis: 100%; margin-bottom: 2px; }
+    .table td[data-l="Deadline"] > div { display: inline; margin-left: 4px; }
+    .table td[data-l="Deadline"]::before { content: "Due "; color: var(--ink-3); }
+    .table td[data-l="Applied"]::before { content: "Applied "; color: var(--ink-3); }
+    .table td[data-l="Next"] { flex-basis: 100%; max-width: none !important; color: var(--ink-2); }
+    .table td[data-l="Deadline"]:has(.rolling)::before { content: none; }
+    .table td[data-l="Priority"] .prio::after { content: " priority"; font-weight: 500; }
+    .table td[data-l="Next"]:empty, .table td[data-l="Deadline"]:has(> .muted:only-child:not(.rolling)), .table td[data-l="Applied"]:has(> .muted:only-child) { display: none; }
+    /* touch-friendly controls; 16px stops iOS zooming on focus */
+    .toolbar input, .toolbar select, .drawer select, .drawer input, .drawer textarea { font-size: 16px; min-height: 44px; }
+    .toolbar input { flex-basis: 100%; }
+    .toolbar select { flex: 1 1 calc(50% - 4px); min-width: 0; }
+    .btn, .sync { min-height: 40px; }
+    .d-close { width: 44px; height: 44px; }
+    .tab { padding: 12px 12px; }
   }
   @media (max-width: 520px) {
     .wrap { padding: 20px 16px 48px; }
     h1 { font-size: 28px; }
+    header.top { margin-bottom: 18px; }
     .d-grid { grid-template-columns: 1fr; gap: 0 0; }
     .d-grid dt { margin-top: 6px; }
+    .tl { display: none; } .ts { display: inline; }
+    .tabs { margin-bottom: 16px; }
+    .tab { flex: 1; padding: 12px 6px; text-align: center; }
+    .tab .count { margin-left: 4px; }
+    .kpis { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi:last-child { grid-column: auto; }
+    .kpi { padding: 10px 12px; }
+    .kpi .label { font-size: 11.5px; line-height: 1.3; }
+    .kpi .value { font-size: 24px; }
+    .kpi .hint { display: none; }
+    .pipeline, .coverage { padding: 12px; margin-bottom: 16px; }
+    .cov { min-width: 0; table-layout: fixed; }
+    .cov th, .cov td { padding: 6px 2px; font-size: 12px; }
+    .cov th:first-child, .cov td:first-child { width: 42%; padding-left: 0; }
+    .cov .mix .muted { display: none; }
+    .coverage h3 span { display: none; }
   }
 </style>
 </head>
@@ -246,10 +279,10 @@ const fdb = getDatabase(initializeApp(firebaseConfig));
 
 (() => {
   const TRACKS = [
-    { key: 'all', label: 'All' },
-    { key: 'summer', label: 'Summer 2027' },
-    { key: 'term', label: 'Part-time (term)' },
-    { key: 'offcycle', label: 'Off-cycle' },
+    { key: 'all', label: 'All', short: 'All' },
+    { key: 'summer', label: 'Summer 2027', short: 'Summer' },
+    { key: 'term', label: 'Part-time (term)', short: 'Part-time' },
+    { key: 'offcycle', label: 'Off-cycle', short: 'Off-cycle' },
   ];
   const STATUSES = ['shortlisted','preparing','ready','applied','assessment','interview','offer','rejected','withdrawn','closed'];
   const STATUS_LABEL = { shortlisted:'Shortlisted', preparing:'Preparing', ready:'Ready to submit', applied:'Applied', assessment:'Assessment', interview:'Interview', offer:'Offer', rejected:'Rejected', withdrawn:'Withdrawn', closed:'Closed' };
@@ -292,7 +325,7 @@ const fdb = getDatabase(initializeApp(firebaseConfig));
   function renderTabs(all) {
     $('#tabs').innerHTML = TRACKS.map(t => {
       const n = t.key === 'all' ? all.length : all.filter(a => a.track === t.key).length;
-      return `<button class="tab" role="tab" data-k="${t.key}" aria-selected="${ui.track === t.key}">${t.label}<span class="count">${n}</span></button>`;
+      return `<button class="tab" role="tab" data-k="${t.key}" aria-selected="${ui.track === t.key}"><span class="tl">${t.label}</span><span class="ts">${t.short}</span><span class="count">${n}</span></button>`;
     }).join('');
   }
 
@@ -329,7 +362,7 @@ const fdb = getDatabase(initializeApp(firebaseConfig));
     }).join('');
     const mix = TIERS.map(t => { const c = list.filter(a => a.tier === t).length; return `<td><b>${n ? Math.round(c / n * 100) : 0}%</b> <span class="muted">/ ${TIER_MIX[t] * 100}%</span></td>`; }).join('');
     $('#coverage').innerHTML = `<h3>Coverage by industry × tier <span>click a cell to filter</span></h3><div class="cov-scroll"><table class="cov">
-      <thead><tr><th>Industry</th>${TIERS.map(t => `<th><span class="tier t-${t}">${t}</span></th>`).join('')}<th>Total</th></tr></thead>
+      <thead><tr><th>Industry</th>${TIERS.map(t => `<th title="${t}"><span class="tier t-${t}"><span class="tl">${t}</span><span class="ts">${t[0]}</span></span></th>`).join('')}<th><span class="tl">Total</span><span class="ts">All</span></th></tr></thead>
       <tbody>${rows}<tr class="mix"><td>Mix (actual / target)</td>${mix}<td></td></tr></tbody></table></div>`;
   }
 
@@ -353,7 +386,7 @@ const fdb = getDatabase(initializeApp(firebaseConfig));
   }
 
   function deadlineCell(a) {
-    if (a.rolling && !a.deadline) return '<span class="muted">Rolling</span>';
+    if (a.rolling && !a.deadline) return '<span class="muted rolling">Rolling</span>';
     if (!a.deadline) return '<span class="muted">—</span>';
     const d = daysUntil(a.deadline);
     let cls = '', rel = '';
