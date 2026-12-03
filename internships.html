@@ -508,12 +508,16 @@ function moveInd(instant) {
 addEventListener('resize', () => moveInd(true));
 // Dock shrinks to 70% as soon as you scroll down, back to full size as soon as you scroll up
 {
-  const dock = $('#dock'); let last = scrollY, small = false;
+  // Only reacts after ~40px of scrolling in one direction, so small nudges don't trigger it
+  const dock = $('#dock'), THRESH = 40; let last = scrollY, acc = 0, small = false;
   addEventListener('scroll', () => {
-    const y = scrollY, dy = y - last;
-    if (Math.abs(dy) < 4) return; // ignore jitter
-    last = y;
-    const want = dy > 0 && y > 10;
+    const y = scrollY, dy = y - last; last = y;
+    if (!dy) return;
+    acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy; // reset when direction flips
+    let want = small;
+    if (y < 20) want = false;
+    else if (acc > THRESH) want = true;
+    else if (acc < -THRESH) want = false;
     if (want !== small) { small = want; dock.classList.toggle('small', small); }
   }, { passive: true });
 }
