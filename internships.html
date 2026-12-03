@@ -213,7 +213,7 @@
   .mix b { display: block; font-size: 19px; font-weight: 400; color: var(--ink); margin-bottom: 2px; }
 
   /* ── Floating dock (track switcher) ─────────────────────── */
-  .dock { background: rgba(255,255,255,.62); position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; }
+  .dock { background: rgba(255,255,255,.62); position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%) scale(var(--dock-s, 1)); transform-origin: 50% 100%; will-change: transform; z-index: 10; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; }
   :root[data-theme="dark"] .dock { background: rgba(30,42,55,.72); }
   .dock button { height: 52px; min-width: 52px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500; transition: background .25s, color .25s, box-shadow .25s; white-space: nowrap; }
   .dock button:hover { color: var(--ink); }
@@ -222,6 +222,11 @@
   .dock .ind { position: absolute; z-index: 0; top: 6px; left: 0; height: 52px; width: 52px; border-radius: 999px; background: #fff; box-shadow: 0 6px 16px -8px rgba(20,40,60,.5);
     transition: transform .5s var(--ease), width .5s var(--ease); will-change: transform; }
   .dock.no-anim .ind { transition: none; }
+  /* Shrinks with scroll (set in JS); hover/focus brings it back to full size */
+  .dock { transition: transform .35s var(--ease); }
+  .dock.scrolling { transition: transform .08s linear; }
+  @media (hover: hover) { .dock:hover { --dock-s: 1 !important; } }
+  .dock:has(:focus-visible) { --dock-s: 1 !important; }
   .dock .n { font-size: 12px; opacity: .55; }
   .dock .sep { color: var(--ink-3); opacity: .55; letter-spacing: -2px; padding: 0 2px; font-size: 13px; }
 
@@ -501,6 +506,24 @@ function moveInd(instant) {
   if (instant) requestAnimationFrame(() => requestAnimationFrame(() => dock.classList.remove('no-anim')));
 }
 addEventListener('resize', () => moveInd(true));
+// Dock shrinks smoothly as you scroll down; tiny (40%) at the very bottom
+{
+  const dock = $('#dock'); let raf = 0, idle;
+  const MIN = 0.4;
+  const update = () => {
+    raf = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const e = p * p * (3 - 2 * p); // smoothstep
+    dock.style.setProperty('--dock-s', (1 - (1 - MIN) * e).toFixed(3));
+  };
+  addEventListener('scroll', () => {
+    dock.classList.add('scrolling'); clearTimeout(idle); idle = setTimeout(() => dock.classList.remove('scrolling'), 150);
+    if (!raf) raf = requestAnimationFrame(update);
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
 document.fonts?.ready.then(() => moveInd(true));
 
 // Count numbers up/down to their new value
