@@ -223,7 +223,7 @@
     transition: transform .5s var(--ease), width .5s var(--ease); will-change: transform; }
   .dock.no-anim .ind { transition: none; }
   /* Shrinks while scrolling down, full size on scroll up (class set in JS); hover/focus restores it */
-  .dock { transition: transform .45s var(--ease); }
+  .dock { transition: transform .7s cubic-bezier(.32,.72,0,1); backface-visibility: hidden; }
   .dock.small { --dock-s: .7; }
   @media (hover: hover) { .dock:hover { --dock-s: 1; } }
   .dock:has(:focus-visible) { --dock-s: 1; }
