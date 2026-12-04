@@ -112,7 +112,14 @@
   .hero .fig { font-size: 46px; }
   .hero .first { border-right: 1px solid var(--hairline); }
   .hero .first .fig { font-size: 64px; }
-  .hero .spark { width: 100%; height: 34px; display: block; }
+  .hero .ratio { display: grid; gap: 9px; width: 100%; margin-top: 12px; }
+  .hero .ratio .bar { display: flex; gap: 3px; height: 4px; }
+  .hero .ratio .bar i { flex: 1; border-radius: 99px; background: rgba(255,255,255,.2); }
+  .hero .ratio .bar i.on { background: #fff; }
+  .hero .ratio .bar.solid { gap: 0; background: rgba(255,255,255,.2); border-radius: 99px; overflow: hidden; }
+  .hero .ratio .bar.solid i { flex: none; background: #fff; }
+  .hero .ratio .m { display: flex; justify-content: space-between; font-size: 11.5px; letter-spacing: .04em; }
+  .hero .ratio .m b { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
   .hero .nd { border-left: 1px solid var(--hairline); }
   .hero .nd[data-id] { cursor: pointer; }
   .hero .mon { font-family: var(--sans); font-size: .4em; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
@@ -145,6 +152,7 @@
   .chip:hover { color: var(--ink); background: var(--tile); }
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--sky-4); border-color: transparent; }
   :root[data-theme="dark"] .chip[aria-pressed="true"] { background: #eef2f6; color: #121a22; }
+  select.chip.on { color: var(--ink); border-color: var(--ink-3); }
   .chip .sw { width: 8px; height: 8px; border-radius: 50%; }
   select.chip { -webkit-appearance: none; appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366727f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 14px; }
 
@@ -308,7 +316,7 @@
     .hero .first { grid-column: 1 / -1; padding: 2px 14px 16px; border-bottom: 1px solid rgba(255,255,255,.22); gap: 6px; }
     .hero .first > div { display: flex; align-items: flex-end; gap: 16px; }
     .hero .first .fig { font-size: 56px; flex: none; }
-    .hero .first .spark { flex: 1; min-width: 0; height: 40px; }
+    .hero .first .ratio { flex: 1; min-width: 0; margin-top: 0; padding-bottom: 8px; }
     .stg { padding: 14px 12px 12px 14px; gap: 8px; border-radius: 16px; }
     .stg + .stg { border-left: 1px solid rgba(255,255,255,.16); border-radius: 0; }
     .stg .lab { font-size: 13px; gap: 6px; }
@@ -337,8 +345,10 @@
     /* Filters: search on its own row, tiers scroll sideways in one row */
     .filters { gap: 10px; min-width: 0; }
     .search { flex: 1 1 100%; }
-    #tierChips { display: flex; gap: 8px; overflow-x: auto; flex: 1 1 100%; min-width: 0; max-width: calc(100% + 24px); margin: 0 -12px; padding: 2px 12px; scrollbar-width: none; scroll-snap-type: x proximity; }
+    #tierChips { display: flex; gap: 8px; overflow-x: auto; flex: 1 1 0; min-width: 0; margin: 0; padding: 2px 0; scrollbar-width: none; scroll-snap-type: x proximity; }
     #tierChips::-webkit-scrollbar { display: none; }
+    #tierChips .chip { padding: 0 12px; }
+    #tierSel { flex: none; padding-left: 12px; padding-right: 28px; background-position: right 9px center; }
     .chip { height: 44px; flex: none; scroll-snap-align: start; }
     .search input, select.chip, .field { font-size: 16px; }
 
@@ -394,7 +404,8 @@
       <div class="sheet-h"><h2>Applications</h2><span class="hx"><span class="count" id="count"></span><select class="chip" id="sort" aria-label="Sort"><option value="deadline">Soonest deadline</option><option value="recent">Recently applied</option><option value="tier">Tier</option><option value="company">Company A–Z</option></select></span></div>
       <div class="filters">
         <label class="search"><span id="si"></span><input id="q" type="search" placeholder="Search company, role or notes" aria-label="Search"></label>
-        <div id="tierChips" role="group" aria-label="Filter by tier"></div>
+        <div id="tierChips" role="group" aria-label="Filter by status"></div>
+        <select class="chip" id="tierSel" aria-label="Filter by tier"></select>
       </div>
       <div class="cards" id="list"></div>
     </main>
@@ -436,7 +447,6 @@ const STATUSES = ['shortlisted','preparing','ready','applied','assessment','inte
 const STATUS_LABEL = { shortlisted:'Shortlisted', preparing:'Preparing', ready:'Ready to submit', applied:'Applied', assessment:'Assessment', interview:'Interview', offer:'Offer', rejected:'Rejected', withdrawn:'Withdrawn', closed:'Closed' };
 const TODO = ['shortlisted','preparing','ready'];
 const TIERS = ['Dream','Target','Moderate','Safety'];
-const TIER_MIX = { Dream: .15, Target: .35, Moderate: .30, Safety: .20 };
 const INDUSTRIES = ['Big Tech','Banks & Markets','Asset Management & Insurance','Consulting','Fintech & Startups','Aviation & Travel','Coffee & F&B','Luxury','Conglomerates & Retail','Research Centres'];
 const TIER_COL = { Dream: 'var(--dream)', Target: 'var(--info)', Moderate: 'var(--teal)', Safety: 'var(--ink-3)' };
 const TIER_BG = { Dream: 'var(--dream-soft)', Target: 'var(--info-soft)', Moderate: 'var(--teal-soft)', Safety: 'var(--muted-soft)' };
@@ -491,14 +501,15 @@ const ic = n => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON
 
 let db = { meta: {}, applications: [] };
 let source = 'none';
-const st = { track: store.get('autoapply.track') || 'all', tier: '', stage: '', q: '', sort: 'deadline', cell: null };
+const st = { track: store.get('autoapply.track') || 'all', tier: '', sf: 'active', stage: '', q: '', sort: 'deadline', cell: null };
 if (!TRACKS.some(t => t.key === st.track)) st.track = 'all';
 $('#si').outerHTML = ic('search');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Dock and tier chips are built once and updated in place, so their transitions can play
 $('#dock').innerHTML = '<span class="ind" aria-hidden="true"></span>' + TRACKS.map((t, i) => `${i === 1 ? '<span class="sep" aria-hidden="true">›››</span>' : ''}<button role="tab" data-k="${t.key}" aria-label="${t.label}">${ic(TRACK_ICON[t.key])}<span class="lbl">${t.label}</span><span class="n"></span></button>`).join('');
-$('#tierChips').innerHTML = TIERS.map(t => `<button class="chip" data-tier="${t}"><span class="sw" style="background:${TIER_COL[t]}"></span>${t}</button>`).join('');
+$('#tierChips').innerHTML = [['active', 'Active'], ['rejected', 'Rejected'], ['', 'All']].map(([k, l]) => `<button class="chip" data-sf="${k}">${l}</button>`).join('');
+$('#tierSel').innerHTML = `<option value="">All tiers</option>` + TIERS.map(t => `<option value="${t}">${t}</option>`).join('');
 function moveInd(instant) {
   const dock = $('#dock'), b = dock.querySelector('[aria-selected="true"]'), ind = dock.querySelector('.ind'); if (!b) return;
   if (instant) dock.classList.add('no-anim');
@@ -538,7 +549,7 @@ const apps = () => db.applications || [];
 const scoped = () => apps().filter(a => st.track === 'all' || a.track === st.track);
 function visible() {
   const q = st.q.toLowerCase();
-  const l = scoped().filter(a => (!st.tier || a.tier === st.tier) && (!st.stage || stageKey(a) === st.stage)
+  const l = scoped().filter(a => (!st.tier || a.tier === st.tier) && (!st.sf || (st.sf === 'active' ? !INACTIVE.includes(a.status) : a.status === 'rejected')) && (!st.stage || stageKey(a) === st.stage)
     && (!st.cell || (a.industry === st.cell[0] && a.tier === st.cell[1]))
     && (!q || [a.company, a.role, a.notes, a.next_action, a.industry, a.category].join(' ').toLowerCase().includes(q)));
   const cmp = {
@@ -550,28 +561,21 @@ function visible() {
   return l.sort(cmp);
 }
 
-// Smooth line through points (Catmull-Rom → Bézier)
-function smooth(pts) {
-  if (pts.length < 2) return '';
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2, t = .18;
-    d += ` C${(p1[0] + (p2[0] - p0[0]) * t).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) * t).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) * t).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) * t).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-  }
-  return d;
-}
-// Sparkline of applications submitted over time
-function spark(sc) {
-  if (!sc.length) return '';
-  const start = parse(sc.map(addedOn).sort()[0]), span = Math.max(7, Math.round((today() - start) / 864e5)), N = Math.min(28, span), W = 200, H = 34;
-  const v = Array.from({ length: N + 1 }, (_, i) => { const k = isoOf(new Date(start.getTime() + (span * i / N) * 864e5)); return sc.filter(a => submittedOn(a) && submittedOn(a) <= k).length; });
-  const max = Math.max(1, ...v), pts = v.map((n, i) => [2 + (W - 4) * i / N, H - 3 - (H - 8) * n / max]);
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Applications submitted over time"><path d="${smooth(pts)}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+// Meter: active (submitted, not rejected/withdrawn/closed) out of all submitted
+const INACTIVE = ['rejected', 'withdrawn', 'closed'];
+const isActive = a => !isTodo(a) && !INACTIVE.includes(a.status);
+function ratio(active, submitted) {
+  if (!submitted) return '';
+  const pct = Math.round(100 * active / submitted);
+  const bar = submitted <= 40
+    ? `<div class="bar">${Array.from({ length: submitted }, (_, i) => `<i${i < active ? ' class="on"' : ''}></i>`).join('')}</div>`
+    : `<div class="bar solid"><i style="width:${pct}%"></i></div>`;
+  return `<div class="ratio" role="img" aria-label="${active} of ${submitted} submitted applications still active">${bar}<div class="m"><span><b>${pct}%</b> active</span><span>${active} / ${submitted} sent</span></div></div>`;
 }
 
 function render() {
   const all = apps(), sc = scoped(), list = visible(), tot = sc.length || 1;
-  const submitted = sc.filter(a => !isTodo(a)).length;
+  const submitted = sc.filter(a => !isTodo(a)).length, active = sc.filter(isActive).length;
 
   // Header stamp + theme icon
   $('#stamp').innerHTML = `<b>${today().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</b>${sc.length} role${sc.length === 1 ? '' : 's'} tracked`;
@@ -593,14 +597,15 @@ function render() {
     { k: 'process', icon: 'loop', l: 'In process', n: cnt('process'), meta: inproc.length ? inproc.join(' · ') : 'No interviews yet' },
     { k: 'offer', icon: 'award', l: 'Offers', n: offers.length, meta: offers.length ? offers.map(a => esc(a.company)).join(', ') : 'Keep going' },
   ];
-  $('#hero').innerHTML = `<div class="first"><span class="kk">Applications submitted</span><div><div class="fig" data-count="submitted" data-v="${submitted}">${source === 'none' ? '–' : (shown.submitted ?? submitted)}</div>${spark(sc)}</div></div>
+  $('#hero').innerHTML = `<div class="first"><span class="kk">Active applications</span><div><div class="fig" data-count="active" data-v="${active}">${source === 'none' ? '–' : (shown.active ?? active)}</div>${ratio(active, submitted)}</div></div>
     ${stages.map(t => `<button class="stg" data-stage="${t.k}" aria-pressed="${st.stage === t.k}"><span class="lab">${ic(t.icon)}${t.l}</span><span><div class="fig" data-count="${t.k}" data-v="${t.n}">${source === 'none' ? '–' : (shown[t.k] ?? t.n)}</div><div class="m${t.hot ? ' hot' : ''}">${t.meta}</div></span></button>`).join('')}
     <div class="nd"${nextUp ? ` data-id="${esc(nextUp.id)}" role="button" tabindex="0"` : ''}><span class="kk">Next deadline</span><span><div class="fig">${nextUp ? `${parse(nextUp.deadline).getDate()} <span class="mon">${mon(parse(nextUp.deadline))}</span>` : '–'}</div><div class="m">${nextUp ? esc(nextUp.company) + ' · ' + inDays(days(nextUp.deadline)).toLowerCase() : 'Nothing due'}</div></span></div>`;
 
   // Filters
   if (source !== 'none') document.querySelectorAll('#hero [data-count]').forEach(el => countTo(el, el.dataset.count, +el.dataset.v));
-  document.querySelectorAll('#tierChips [data-tier]').forEach(b => b.setAttribute('aria-pressed', st.tier === b.dataset.tier));
-  const filt = st.tier || st.stage || st.cell || st.q;
+  document.querySelectorAll('#tierChips [data-sf]').forEach(b => b.setAttribute('aria-pressed', st.sf === b.dataset.sf));
+  $('#tierSel').value = st.tier; $('#tierSel').classList.toggle('on', !!st.tier);
+  const filt = st.tier || st.sf !== 'active' || st.stage || st.cell || st.q;
   $('#count').innerHTML = `${list.length} of ${sc.length}${filt ? ' · <button class="linkbtn" data-clear>clear</button>' : ''}`;
 
   // List
@@ -633,7 +638,7 @@ function render() {
 
   // Coverage
   $('#cov').innerHTML = `<table class="heat"><thead><tr><th></th>${TIERS.map(t => `<th title="${t}">${t[0]}</th>`).join('')}</tr></thead><tbody>${INDUSTRIES.map(i => `<tr><td class="ind" title="${i}">${i}</td>${TIERS.map(t => { const n = sc.filter(a => a.industry === i && a.tier === t).length; const on = st.cell && st.cell[0] === i && st.cell[1] === t; return `<td class="c${on ? ' on' : ''}" data-n="${Math.min(n, 3)}" data-i="${i}" data-t="${t}" title="${i} · ${t}: ${n}">${n || ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
-    <div class="mix">${TIERS.map(t => `<div><b>${Math.round(sc.filter(a => a.tier === t).length / tot * 100)}%</b>${t}<br>aim ${TIER_MIX[t] * 100}%</div>`).join('')}</div>`;
+    <div class="mix">${TIERS.map(t => `<div><b>${Math.round(sc.filter(a => a.tier === t).length / tot * 100)}%</b>${t}</div>`).join('')}</div>`;
 
   // Keep an open drawer in sync with live data, unless the user is typing in it
   const dlg = $('#drawer');
@@ -710,8 +715,8 @@ document.addEventListener('click', e => {
   }
   const tab = e.target.closest('[role=tab][data-k]'); if (tab) { st.track = tab.dataset.k; st.cell = null; store.set('autoapply.track', st.track); render(); return; }
   const stg = e.target.closest('[data-stage]'); if (stg) { st.stage = st.stage === stg.dataset.stage ? '' : stg.dataset.stage; render(); return; }
-  const chip = e.target.closest('[data-tier]'); if (chip) { st.tier = st.tier === chip.dataset.tier ? '' : chip.dataset.tier; render(); return; }
-  if (e.target.closest('[data-clear]')) { Object.assign(st, { tier: '', stage: '', q: '', cell: null }); $('#q').value = ''; render(); return; }
+  const chip = e.target.closest('[data-sf]'); if (chip) { st.sf = chip.dataset.sf; render(); return; }
+  if (e.target.closest('[data-clear]')) { Object.assign(st, { tier: '', sf: 'active', stage: '', q: '', cell: null }); $('#q').value = ''; render(); return; }
   const c = e.target.closest('td.c'); if (c) { const same = st.cell && st.cell[0] === c.dataset.i && st.cell[1] === c.dataset.t; st.cell = same ? null : [c.dataset.i, c.dataset.t]; render(); return; }
   if (e.target.closest('[data-close]') || e.target === $('#drawer')) { closeDrawer(); return; }
   const r = e.target.closest('[data-id]'); if (r && !e.target.closest('dialog')) openDrawer(r.dataset.id);
@@ -719,6 +724,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { const r = e.target.closest?.('.nd[data-id]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDrawer(r.dataset.id); } });
 $('#q').oninput = e => { st.q = e.target.value; render(); };
 $('#sort').onchange = e => { st.sort = e.target.value; render(); };
+$('#tierSel').onchange = e => { st.tier = e.target.value; render(); };
 
 render();
 onValue(ref(fdb, ROOT), snap => {
