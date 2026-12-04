@@ -335,9 +335,12 @@
     .side > section:first-child { order: 1; }
     .body > main { order: 2; }
     .side > section:last-child { order: 3; }
-    .sheet { padding: 16px 12px; border-radius: 30px; }
-    .sheet-h { flex-wrap: wrap; row-gap: 10px; }
-    .sheet-h h2 { font-size: 20px; }
+    .sheet { padding: 14px; border-radius: 30px; }
+    .sheet-h { flex-wrap: wrap; row-gap: 10px; margin: 4px 6px 14px; }
+    .sheet-h h2 { font-size: 20px; line-height: 1.15; }
+    .none { margin: 0 6px 6px; }
+    .sheet-h:has(#sort) { margin-top: 0; }
+    #sort.chip { height: 36px; }
     .sheet-h .count { display: none; }
     .hx { min-width: 0; max-width: 100%; }
     #sort { max-width: 100%; }
